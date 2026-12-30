@@ -194,6 +194,24 @@ public class UserDaoImpl implements UserDao {
 
 
     @Override
+    public void updateProfile(User user) {
+        String sql = "UPDATE users SET username = ?, email = ?, "
+                   + "phone = ?, address = ? WHERE userId = ?";
+
+        try (Connection con = DBConnection.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setString(1, user.getUsername());
+            ps.setString(2, user.getEmail());
+            ps.setString(3, user.getPhone());
+            ps.setString(4, user.getAddress());
+            ps.setInt(5, user.getUserId());
+            ps.executeUpdate();
+        } catch (SQLException e) {
+            throw new RuntimeException("Unable to update profile.", e);
+        }
+    }
+
+    @Override
     public void deleteUser(int userId) {
 
         String sql = "DELETE FROM users WHERE userId = ?";

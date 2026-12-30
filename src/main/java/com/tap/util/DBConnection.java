@@ -6,36 +6,24 @@ import java.sql.SQLException;
 
 public class DBConnection {
 
-    private static final String URL = "jdbc:mysql://localhost:3306/foody";
-    private static final String USERNAME = "root";
-    private static final String PASSWORD = "Root";
+    private static String requiredEnv(String name) {
+        String value = System.getenv(name);
+        if (value == null || value.isBlank()) {
+            throw new IllegalStateException("Missing database configuration: " + name);
+        }
+        return value;
+    }
 
     public static Connection getConnection() {
+        String url = System.getenv().getOrDefault("DB_URL", "jdbc:mysql://localhost:3306/foody");
+        String username = requiredEnv("DB_USERNAME");
+        String password = requiredEnv("DB_PASSWORD");
 
         try {
             Class.forName("com.mysql.cj.jdbc.Driver");
-
-            Connection con = DriverManager.getConnection(
-                    URL,
-                    USERNAME,
-                    PASSWORD
-            );
-
-            System.out.println("Database connected successfully");
-
-            return con;
-
-        } catch (ClassNotFoundException e) {
-
-            System.out.println("MySQL Driver not found!");
-            e.printStackTrace();
-
-        } catch (SQLException e) {
-
-            System.out.println("Database connection failed!");
-            e.printStackTrace();
+            return DriverManager.getConnection(url, username, password);
+        } catch (ClassNotFoundException | SQLException e) {
+            throw new IllegalStateException("Unable to connect to the Foody database.", e);
         }
-
-        return null;
     }
 }

@@ -15,6 +15,7 @@ public interface UserDao {
     List<User> getAllUsers();
 
     void updateUser(User user);
+    void updateProfile(User user);
 
     void deleteUser(int userId);
 

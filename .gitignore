@@ -1,0 +1,13 @@
+# Maven and Eclipse build output
+/target/
+/build/
+*.class
+*.war
+
+# Maven owns runtime dependencies
+/src/main/webapp/WEB-INF/lib/*.jar
+
+# Local secrets
+.env
+.env.*
+!.env.example
